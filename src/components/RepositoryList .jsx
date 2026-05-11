@@ -48,7 +48,7 @@ const repositories = [
     },
 ];
 
-const ItemSeparator = () => <View style={styles.separator} />;
+const ItemSeparator = () => <View />;
 
 const RepositoryList = () => {
     return (
@@ -56,7 +56,7 @@ const RepositoryList = () => {
             data={repositories}
             ItemSeparatorComponent={ItemSeparator}
             renderItem={({ item }) =>
-                <RepositoryItem 
+                <RepositoryItem
                     fullName={item.fullName}
                     description={item.description}
                     language={item.language}

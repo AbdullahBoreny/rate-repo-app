@@ -4,7 +4,7 @@ import theme from '../theme';
 const styles = StyleSheet.create({
     text: {
         color: theme.colors.primary,
-        fontSize: theme.fontSizes.,
+        fontSize: theme.fontSizes
     },
     blueText: {
         color: 'blue',
@@ -20,7 +20,7 @@ export default function RepositoryItem(props) {
 
 
         <View >
-            <Text style={styles.bigText} >fullname: {props.fullName}</Text>
+            <Text style={styles.text.fontSize} >fullname: {props.fullName}</Text>
             <Text style={styles.blueText} >description: {props.description}</Text>
             <Text >language: {props.language}</Text>
             <Text >stargazersCount: {props.stars}</Text>

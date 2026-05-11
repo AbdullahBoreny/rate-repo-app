@@ -1,12 +1,21 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Button, Alert } from 'react-native';
 
 export default function App() {
   return (
+
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+
+      <Text style={{ color: "white", backgroundColor: 'blue' }}
+      >Open up App.js to start workissng on your app! right  now</Text>
+
       <StatusBar style="auto" />
+      <Button
+        title="Click Me"
+        onPress={() => Alert.alert("Button Pressed right now")}
+      />
     </View>
+
   );
 }
 

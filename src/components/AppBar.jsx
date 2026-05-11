@@ -3,13 +3,16 @@ import Constants from 'expo-constants';
 import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Link } from 'react-router-native';
 import AppBarTab from './AppBarTab';
+import theme from '../theme';
 
 const styles = StyleSheet.create({
     container: {
         display: 'flex',
-        justifyContent: 'center',
         paddingTop: Constants.statusBarHeight,
         flexDirection: 'row',
+        textAlign:'center',
+      
+        backgroundColor:theme.colors.textPrimary
     
 
     },

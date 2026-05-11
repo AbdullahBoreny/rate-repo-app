@@ -5,9 +5,9 @@ import theme from '../theme';
 const styles = StyleSheet.create({
     container: {
         display: 'flex',
-        backgroundColor: theme.colors.textSecondary,
-        padding: 10,
-
+        padding: 15,
+        fontSize:theme.fontSizes.body,
+        fontWeight:theme.fontWeights.bold
 
     },
 });

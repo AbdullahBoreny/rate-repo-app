@@ -1,11 +1,33 @@
-import { View } from 'react-native';
+import Constants from 'expo-constants';
+
+import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { Link } from 'react-router-native';
 import AppBarTab from './AppBarTab';
 
-const AppBar = () => {
+const styles = StyleSheet.create({
+    container: {
+        display: 'flex',
+        justifyContent: 'center',
+        paddingTop: Constants.statusBarHeight,
+        flexDirection: 'row',
+    
 
+    },
+});
+
+const AppBar = () => {
     return (
-        <View >
-            <AppBarTab />
+        <View style={styles.container}>
+            <ScrollView horizontal>
+                <Link to="/" component={Pressable}>
+                    <AppBarTab title="Repositories" />
+                </Link>
+
+                <Link to="/sign" component={Pressable}>
+                    <AppBarTab title="Sign In" />
+                </Link>
+            </ScrollView>
+
         </View>
     );
 };

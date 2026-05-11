@@ -1,31 +1,27 @@
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import Text from './Text';
-import Constants from 'expo-constants';
 import theme from '../theme';
 
 const styles = StyleSheet.create({
     container: {
-        paddingTop: Constants.statusBarHeight,
-        backgroundColor: theme.colors.textSecondary
-    },
+        display: 'flex',
+        backgroundColor: theme.colors.textSecondary,
+        padding: 10,
 
+
+    },
 });
 
-const AppBarTab = () => {
-    const onPressFunction = () => {
-        alert('hi');
-    };
+const AppBarTab = ({ title }) => {
     return (
         <View style={styles.container}>
-
-            <Pressable backgroundColor={styles.backgroundColor} 
-            onPress={onPressFunction}>
-                <Text
-                fontWeight='bold'
-                    color='buttonPrimary'
-                    fontSize='subheading'>Repositories</Text>
-            </Pressable>
-
+            <Text
+                fontWeight="bold"
+                color="buttonPrimary"
+                fontSize="subheading"
+            >
+                {title}
+            </Text>
         </View>
     );
 };

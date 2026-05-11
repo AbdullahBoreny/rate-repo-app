@@ -12,6 +12,11 @@ const styles = StyleSheet.create({
     buttonColor: {
         color: theme.colors.buttonPrimary
     },
+    language: {
+        color: 'white',
+        backgroundColor: 'blue',
+        width:'50px'
+    },
 
     colorTextSecondary: {
         color: theme.colors.textSecondary,
@@ -26,9 +31,10 @@ const styles = StyleSheet.create({
         fontWeight: theme.fontWeights.bold,
     },
 });
-const Text = ({ color, fontSize, button, fontWeight, style, ...props }) => {
+const Text = ({ language, color, fontSize, button, fontWeight, style, ...props }) => {
     const textStyle = [
         styles.text,
+        language && styles.language,
         color === 'buttonPrimary' && styles.buttonColor,
         color === 'textSecondary' && styles.colorTextSecondary,
         color === 'primary' && styles.colorPrimary,

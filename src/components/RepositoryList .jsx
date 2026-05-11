@@ -48,7 +48,7 @@ const repositories = [
     },
 ];
 
-const ItemSeparator = () => <View />;
+const ItemSeparator = () => <View style={{ height: 10 }} />;
 
 const RepositoryList = () => {
     return (

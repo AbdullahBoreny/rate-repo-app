@@ -1,4 +1,4 @@
-import { View, StyleSheet, Image, Text as NativeText } from 'react-native';
+import { View, StyleSheet, Image, } from 'react-native';
 import theme from '../../theme';
 import Text from '../Text';
 import { RepoInfo } from './RepoInfo';

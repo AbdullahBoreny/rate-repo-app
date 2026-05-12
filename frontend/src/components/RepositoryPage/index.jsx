@@ -1,8 +1,7 @@
 import { FlatList, View } from 'react-native';
 import RepositoryItem from './RepositoryItem';
-import '../AppBar/AppBar';
-import { useState, useEffect } from 'react';
-import useRepositories from '../hooks/useRepositories';
+import '../AppBar';
+import useRepositories from '../../hooks/useRepositories';
 
 import '../AppBar/AppBarTab';
 

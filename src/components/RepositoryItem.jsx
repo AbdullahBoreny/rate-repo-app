@@ -10,16 +10,17 @@ const styles = StyleSheet.create({
         fontSize: theme.fontSizes
     },
     repoContainer: {
+
+        boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
         paddingLeft: 10,
+        marginBottom: 10,
 
     },
 
-   
-    bigText: {
-        fontSize: 24,
-        fontWeight: '700',
-    },
+
+
     tinyLogo: {
+        borderRadius: 10,
         width: 50,
         height: 50,
 
@@ -47,17 +48,17 @@ export default function RepositoryItem(props) {
                 <Image
                     style={styles.tinyLogo}
                     source={{
-                        uri: 'https://reactnative.dev/img/tiny_logo.png',
+                        uri: props.uri,
                     }}
                 />
-                <View style={{ display: 'flex',alignItems:'flex-start',justifyContent:'flex-end' }}>
+                <View style={{ display: 'flex', }}>
                     <Text
                         fontSize='subheading'
                         fontWeight='bold'
-                        color='primary' > {props.fullName}
-                    </Text>
-                    <Text color='textSecondary' style={styles.blueText} > {props.description}</Text>
+                        color='primary'>{props.fullName}</Text>
+                    <Text color='textSecondary'>{props.description}</Text>
                     <LanguageComponent language={props.language} />
+
 
                 </View>
 

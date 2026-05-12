@@ -5,7 +5,8 @@ const styles = StyleSheet.create({
     repoInfoContainer: {
         display: 'flex',
         flexDirection: 'row',
-        alignItems:'center'
+        alignItems:'center',
+        justifyContent:'space-evenly'
     },
     repoRatingContainer: {
         display: 'flex',

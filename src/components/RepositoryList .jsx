@@ -15,6 +15,7 @@ const RepositoryList = () => {
             ItemSeparatorComponent={ItemSeparator}
             renderItem={({ item }) =>
                 <RepositoryItem
+                    uri={item.ownerAvatarUrl}
                     fullName={item.fullName}
                     description={item.description}
                     language={item.language}

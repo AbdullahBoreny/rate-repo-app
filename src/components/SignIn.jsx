@@ -1,12 +1,9 @@
 import Constants from 'expo-constants';
+import * as yup from 'yup';
 
 import { Text, TextInput, Pressable, View, StyleSheet } from 'react-native';
 import { useFormik } from 'formik';
 import theme from '../theme';
-const initialValues = {
-    email: '',
-    password: ''
-};
 const styles = StyleSheet.create({
     input: {
         borderWidth: 1,
@@ -35,14 +32,30 @@ const styles = StyleSheet.create({
         textAlign: 'center'
     }
 });
+const validationSchema = yup.object().shape({
+    username: yup
+        .string()
+
+        .required('Username is required'),
+    password: yup
+        .number()
+       
+        .required('Password is required'),
+});
+const initialValues = {
+    username: '',
+    password: ''
+};
+
 const SignIn = () => {
     const onSubmit = values => {
-        const email = (values.email);
+        const username = (values.username);
         const password = (values.password);
-        console.log(email, password);
+        console.log(username, password);
     };
     const formik = useFormik({
         initialValues,
+        validationSchema,
         onSubmit
 
     });
@@ -50,18 +63,25 @@ const SignIn = () => {
     return (
         <View style={styles.container} >
             <TextInput
+                onBlur={formik.handleBlur('username')}
                 style={styles.input}
-                placeholder="Email"
-                value={formik.values.email}
-                onChangeText={formik.handleChange('email')}
+                placeholder="Username"
+                value={formik.values.username}
+                onChangeText={formik.handleChange('username')}
             />
+            {formik.touched.username && formik.errors.username && (
+                <Text style={{ color: 'red' }}>{formik.errors.username}</Text>
+            )}
             <TextInput
                 style={styles.input}
                 placeholder="Password"
                 value={formik.values.password}
                 onChangeText={formik.handleChange('password')}
             />
+            {formik.touched.password && formik.errors.password && (
+                <Text style={{ color: 'red' }}>{formik.errors.password}</Text>
 
+            )}
 
             <Pressable onPress={formik.handleSubmit}>
                 <Text

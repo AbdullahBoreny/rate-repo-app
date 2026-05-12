@@ -1,5 +1,5 @@
 import { Text, View, } from "react-native";
-import theme from "../theme";
+import theme from "../../theme";
 
 export const LanguageComponent = ({ language }) => {
     return (

@@ -1,6 +1,6 @@
 import { View, StyleSheet, Image, Text as NativeText } from 'react-native';
-import theme from '../theme';
-import Text from '../components/Text';
+import theme from '../../theme';
+import Text from '../Text';
 import { RepoInfo } from './RepoInfo';
 import { LanguageComponent } from './LanguageComponent';
 const styles = StyleSheet.create({

@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Link } from 'react-router-native';
 import AppBarTab from './AppBarTab';
-import theme from '../theme';
+import theme from '../../theme';
 
 const styles = StyleSheet.create({
     container: {

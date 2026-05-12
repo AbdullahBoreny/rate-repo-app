@@ -1,9 +1,9 @@
 import { FlatList, View } from 'react-native';
 import RepositoryItem from './RepositoryItem';
-import './AppBar';
+import '../AppBar/AppBar';
 
-import './AppBarTab';
-import repositories from '../data/repo';
+import '../AppBar/AppBarTab';
+import repositories from '../../data/repo';
 
 const ItemSeparator = () => <View style={{ height: 10 }} />;
 

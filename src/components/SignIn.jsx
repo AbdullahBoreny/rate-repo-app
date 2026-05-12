@@ -8,29 +8,37 @@ const styles = StyleSheet.create({
     input: {
         borderWidth: 1,
         paddingLeft: 10,
-        paddingTop: 3,
-        paddingBottom: 3,
-        marginLeft: 10,
+        paddingTop: 5,
+        paddingBottom: 5,
+
         borderRadius: 5,
         width: 250,
         marginBottom: 5,
 
+        invalid: {
+            borderColor: 'red',
+
+        },
 
     },
+
     container: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         paddingTop: 10,
 
     },
     sign: {
+        paddingLeft: 0,
         color: 'white',
         backgroundColor: '#1DA1F2',
-        marginLeft: 10,
-        width: 100,
-        paddingTop: 10,
+        borderWidth: 0,
 
-        borderRadius: 5,
-        textAlign: 'center'
+        textAlign: 'center',
+
     }
+
 });
 const validationSchema = yup.object().shape({
     username: yup
@@ -39,7 +47,7 @@ const validationSchema = yup.object().shape({
         .required('Username is required'),
     password: yup
         .number()
-       
+
         .required('Password is required'),
 });
 const initialValues = {
@@ -64,7 +72,7 @@ const SignIn = () => {
         <View style={styles.container} >
             <TextInput
                 onBlur={formik.handleBlur('username')}
-                style={styles.input}
+                style={formik.errors.username && formik.touched.username ? [styles.input.invalid, styles.input] : styles.input}
                 placeholder="Username"
                 value={formik.values.username}
                 onChangeText={formik.handleChange('username')}
@@ -73,7 +81,7 @@ const SignIn = () => {
                 <Text style={{ color: 'red' }}>{formik.errors.username}</Text>
             )}
             <TextInput
-                style={styles.input}
+                style={formik.errors.password && formik.touched.password ? [styles.input.invalid, styles.input] : styles.input}
                 placeholder="Password"
                 value={formik.values.password}
                 onChangeText={formik.handleChange('password')}
@@ -85,7 +93,7 @@ const SignIn = () => {
 
             <Pressable onPress={formik.handleSubmit}>
                 <Text
-                    style={styles.sign}>Sign In</Text>
+                    style={[styles.input, styles.sign]}>Sign In</Text>
             </Pressable>
         </View>
     );

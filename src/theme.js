@@ -16,6 +16,9 @@ const theme = {
         normal: '400',
         bold: '700',
     },
+    inputWidth: {
+        width: 250,
+    }
 };
 
 export default theme;

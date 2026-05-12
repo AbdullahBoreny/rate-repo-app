@@ -1,5 +1,5 @@
 import Main from './src/components/Main';
-import RepositoryList from './src/components/RepositoryPage/RepositoryList ';
+import RepositoryList from './src/components/RepositoryPage/RepositoryList';
 import { StatusBar } from 'expo-status-bar';
 import { NativeRouter } from 'react-router-native';
 

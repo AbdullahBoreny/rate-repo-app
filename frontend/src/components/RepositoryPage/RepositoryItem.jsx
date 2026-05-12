@@ -36,6 +36,9 @@ const styles = StyleSheet.create({
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center'
+    },
+    description: {
+        maxWidth: 10
     }
 
 });
@@ -56,7 +59,7 @@ export default function RepositoryItem(props) {
                         fontSize='subheading'
                         fontWeight='bold'
                         color='primary'>{props.fullName}</Text>
-                    <Text color='textSecondary'>{props.description}</Text>
+                    <Text fontSize='body' color='textSecondary'>{props.description}</Text>
                     <LanguageComponent language={props.language} />
 
 

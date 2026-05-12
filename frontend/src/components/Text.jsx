@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     language: {
         color: 'white',
         backgroundColor: 'blue',
-        width:'50px'
+        width: '50px'
     },
 
     colorTextSecondary: {
@@ -26,6 +26,10 @@ const styles = StyleSheet.create({
     },
     fontSizeSubheading: {
         fontSize: theme.fontSizes.subheading,
+    },
+    fontSizeBody: {
+        maxWidth:350,
+        fontSize: theme.fontSizes.body,
     },
     fontWeightBold: {
         fontWeight: theme.fontWeights.bold,
@@ -39,6 +43,7 @@ const Text = ({ language, color, fontSize, button, fontWeight, style, ...props }
         color === 'textSecondary' && styles.colorTextSecondary,
         color === 'primary' && styles.colorPrimary,
         fontSize === 'subheading' && styles.fontSizeSubheading,
+        fontSize === 'body' && styles.fontSizeBody,
         fontWeight === 'bold' && styles.fontWeightBold,
     ];
 

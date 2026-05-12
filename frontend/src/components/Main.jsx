@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import RepositoryList from './RepositoryPage/RepositoryList ';
+import RepositoryList from './RepositoryPage/RepositoryList';
 import AppBar from './AppBar/AppBar';
 
 

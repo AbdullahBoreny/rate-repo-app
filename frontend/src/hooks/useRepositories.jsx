@@ -1,23 +1,19 @@
 import { useEffect, useState } from "react";
+import { useQuery } from '@apollo/client/react';
+import { GET_REPOSITORIES } from "../graphql/queries";
+
 export default function useRepositories() {
-    const [repositories, setRepositories] = useState();
+    const { data, error, loading } = useQuery(GET_REPOSITORIES,
+        {
+            fetchPolicy: "network-only",
+           
 
-    const fetchRepositories = async () => {
-        //  http://172.26.183.222:5000/api/repositories
-        const response = await fetch('http://172.26.183.222:5000/api/repositories');
-        const json = await response.json();
 
-        console.log(json);
-
-        setRepositories(json);
-    };
-
-    useEffect(() => {
-        fetchRepositories();
-    }, []);
-
-    const repositoryNodes = repositories ?
-        repositories.edges.map(edge => edge.node)
+        }
+    );
+    console.log(data);
+    const repositoryNodes = data ?
+        data.repositories.edges.map(edge => edge.node)
         : [];
-    return {repositoryNodes};
+    return { repositoryNodes, error, loading };
 }

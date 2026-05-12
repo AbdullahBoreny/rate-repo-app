@@ -1,14 +1,17 @@
 import { FlatList, View } from 'react-native';
 import RepositoryItem from './RepositoryItem';
 import '../AppBar';
+import { Text } from 'react-native';
 import useRepositories from '../../hooks/useRepositories';
 
 import '../AppBar/AppBarTab';
 
+
 const ItemSeparator = () => <View style={{ height: 10 }} />;
 
 const RepositoryList = () => {
-    const { repositoryNodes } = useRepositories();
+    const { repositoryNodes, error, loading } = useRepositories();
+    if (loading) return <Text>loading</Text>;
     return (
 
         <FlatList

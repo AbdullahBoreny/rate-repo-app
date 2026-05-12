@@ -6,9 +6,7 @@ export const LanguageComponent = ({ language }) => {
             <Text style={{
 
                 backgroundColor: "lightblue",
-                maxWidth: 100,
                 padding: 5,
-                textAlign: "center",
                 borderRadius: 4
 
             }}>

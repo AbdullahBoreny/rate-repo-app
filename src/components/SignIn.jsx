@@ -1,11 +1,13 @@
-import Constants from 'expo-constants';
+import 'expo-constants';
 import * as yup from 'yup';
 
-import { Text, TextInput, Pressable, View, StyleSheet } from 'react-native';
+import { Text, TextInput, Pressable, View, StyleSheet, Platform } from 'react-native';
 import { useFormik } from 'formik';
 import theme from '../theme';
 const styles = StyleSheet.create({
+
     input: {
+        fontFamily: theme.fonts.main,
         borderWidth: 1,
         paddingLeft: 10,
         paddingTop: 5,
@@ -31,7 +33,12 @@ const styles = StyleSheet.create({
     },
     sign: {
         paddingLeft: 0,
-        color: 'white',
+        color: Platform.select({
+            android: 'white',
+            ios: 'blue',
+            default: 'black',
+        }),
+
         backgroundColor: '#1DA1F2',
         borderWidth: 0,
 

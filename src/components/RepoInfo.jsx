@@ -2,15 +2,17 @@
 import { View, StyleSheet } from 'react-native';
 import Text from './Text';
 const styles = StyleSheet.create({
-    repoContainer: {
+    repoInfoContainer: {
         display: 'flex',
         flexDirection: 'row',
+        alignItems:'center'
     },
     repoRatingContainer: {
         display: 'flex',
-        justifyContent:'space-between',
-        alignItems:'center',
-        width:60
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 60,
+        paddingTop:10
 
     },
 });
@@ -24,22 +26,22 @@ export const RepoInfo = ({ stars, forks, reviews, rating }) => {
         return second + 'k';
     }
     return (
-        <View style={styles.repoContainer}>
+        <View style={styles.repoInfoContainer}>
             <View style={styles.repoRatingContainer}>
-                <Text fontWeight='bold'>  stars</Text>
                 <Text>  {transform(stars)}</Text>
+                <Text fontWeight='bold'>  Stars</Text>
             </View>
             <View style={styles.repoRatingContainer}>
-                <Text fontWeight='bold'>  forks</Text>
                 <Text>  {transform(forks)}</Text>
+                <Text fontWeight='bold'>  Forks</Text>
             </View>
             <View style={styles.repoRatingContainer}>
-                <Text fontWeight='bold'> reviews </Text>
                 <Text>  {reviews}</Text>
+                <Text fontWeight='bold'> Reviews </Text>
             </View>
             <View style={styles.repoRatingContainer}>
-                <Text fontWeight='bold'> rating </Text>
                 <Text> {rating}</Text>
+                <Text fontWeight='bold'> Rating </Text>
             </View>
 
         </View>

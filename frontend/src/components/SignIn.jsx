@@ -4,6 +4,8 @@ import * as yup from 'yup';
 import { Text, TextInput, Pressable, View, StyleSheet, Platform } from 'react-native';
 import { useFormik } from 'formik';
 import useSignIn from '../hooks/useSignIn';
+import { useNavigate } from "react-router";
+
 import theme from '../theme';
 const styles = StyleSheet.create({
 
@@ -64,15 +66,18 @@ const initialValues = {
 };
 
 const SignIn = () => {
+    let navigate = useNavigate();
     const [signIn] = useSignIn();
     const onSubmit = async (values) => {
         const username = (values.username);
         const password = (values.password);
-        console.log(username, password);
 
         try {
-            const { data } = await signIn({ username, password });
-            console.log(data.authenticate.accessToken);
+            const data = await signIn({ username, password });
+            if (data) {
+                navigate("/");
+            }
+            console.log(data);
         } catch (error) {
             console.log(error);
         }

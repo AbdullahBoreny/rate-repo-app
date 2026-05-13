@@ -6,10 +6,10 @@ class AuthStorage {
     }
 
     async getAccessToken() {
-        const token = AsyncStorage.getItem(
+        const token = await AsyncStorage.getItem(
             `${this.namespace}:token`
         );
-        return token ? JSON.parse(token) : "";
+        return token ? token : "";
 
     }
 
@@ -17,7 +17,7 @@ class AuthStorage {
 
         await this.removeAccessToken();
         await AsyncStorage.setItem(`${this.namespace}:token`,
-            JSON.stringify(accessToken)
+            accessToken
         );
     }
 

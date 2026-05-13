@@ -6,8 +6,8 @@ const styles = StyleSheet.create({
     container: {
         display: 'flex',
         padding: 15,
-        fontSize:theme.fontSizes.body,
-        fontWeight:theme.fontWeights.bold
+        fontSize: theme.fontSizes.body,
+        fontWeight: theme.fontWeights.bold
 
     },
 });

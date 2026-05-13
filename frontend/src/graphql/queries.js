@@ -22,4 +22,12 @@ export const GET_REPOSITORIES = gql`
 
 `;
 
-// other queries...
+export const CURRENT_USER = gql`
+query getCurrentUser {
+  me {
+    id
+    username
+  }
+}
+
+`;

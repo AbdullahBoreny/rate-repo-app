@@ -1,6 +1,8 @@
 import { useParams } from 'react-router-native';
 import useRepositories from '../../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem';
+import * as Linking from 'expo-linking';
+
 import { Pressable, Text, View, StyleSheet } from 'react-native';
 import { LanguageComponent } from './LanguageComponent';
 import theme from '../../theme';
@@ -28,6 +30,10 @@ export default function RepoView() {
     const { repositoryNodes, error, loading } = useRepositories();
     if (loading) return <Text>loading</Text>;
     const repo = repositoryNodes.find(node => node.id === id);
+    function handleOpen(url) {
+        console.log(url);
+        Linking.openURL(url);
+    }
     return (
         <View >
             <RepositoryItem
@@ -40,7 +46,7 @@ export default function RepoView() {
                 reviews={repo.reviewCount}
                 rating={repo.ratingAverage}
             />
-            <Pressable style={{ display: 'flex', alignItems: 'center' }} onPress={() => console.log("hi")}>
+            <Pressable style={{ display: 'flex', alignItems: 'center' }} onPress={() => handleOpen(repo.url)}>
                 <Text style={styles.input}>Open In Github</Text>
             </Pressable>
             {error && <Text style={{ color: 'red' }}>{error}</Text>}
